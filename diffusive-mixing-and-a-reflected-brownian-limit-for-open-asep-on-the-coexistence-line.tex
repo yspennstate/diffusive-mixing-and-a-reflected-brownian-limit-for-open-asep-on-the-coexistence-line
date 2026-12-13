@@ -1,0 +1,620 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\clip}{\operatorname{proj}}
+\newcommand{\ze}{\mathbf{0}}
+\newcommand{\oo}{\mathbf{1}}
+\newcommand{\di}{\mathrm{d}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\title[Diffusive mixing for open ASEP]{Diffusive mixing and a reflected Brownian limit\\
+for open ASEP on the coexistence line}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 13, 2026}
+\begin{document}
+\begin{abstract}
+We prove quadratic total variation mixing without cutoff for open asymmetric simple exclusion on the full coexistence line. The particle fractions from the empty and full states converge at positive diffusive times to synchronously reflected Brownian motions. The scaled coupling time converges to the first time the driving Brownian range reaches the length of the density interval. We determine the coefficient of $N^2\log(1/\ep)$ as first $N\to\infty$ and then $\ep\downarrow0$. We also obtain a moving density profile and extend the results to a range of weak asymmetries. The proof combines localization of stationary currents with estimates on moving ranks of discrepancies.
+\end{abstract}
+\maketitle
+\section{Statement of results}
+For $N\ge2$, particles on $\{1,\ldots,N\}$ jump to vacant neighbors at rates $1$ to the right and $q$ to the left, $0\le q<1$. The left injection and removal rates are $\alpha>0$ and $\gamma\ge0$. The right injection and removal rates are $\delta\ge0$ and $\beta>0$. Except in Section~\ref{vary}, all five parameters are fixed as $N\to\infty$. Let
+\[
+ c=1-q,\quad \chi(z)=z(1-z),\quad j(z)=c\chi(z),
+ \qquad
+ u(z)=cz+\frac{\gamma z}{1-z},\quad
+ v(z)=c(1-z)+\frac{\delta(1-z)}{z}.
+\]
+We denote by $X^{x,y}$ the process with $\alpha=u(x)$ and $\beta=v(y)$, keeping $\gamma,\delta$ fixed throughout. We assume
+\begin{equation}\label{coex}
+ X=X^{a,b},\qquad 0<a<\tfrac12,\qquad b=1-a .
+\end{equation}
+These are precisely the rates on the coexistence line. Indeed, writing
+\[
+ \kappa(s,t)=\frac{c-s+t+\sqrt{(c-s+t)^2+4st}}{2s},
+\]
+substitution gives $\kappa(u(a),\gamma)=(1-a)/a$ and
+$\kappa(v(b),\delta)=b/(1-b)$, with the converse following from the positive root equation. Thus \eqref{coex} is equivalent to $\kappa(\alpha,\gamma)=\kappa(\beta,\delta)>1$. Set
+\[
+ w=b-a,\qquad D=\chi(a) j'(a)=c\,a(1-a)w,\qquad
+ \lambda=\pi^2D/w^2 .
+\]
+The chain is irreducible, since every configuration can be emptied to the right and every configuration can be built from the left by placing particles in decreasing order of their target sites. Write $\pi_N$ for its invariant probability measure and
+\[
+ d_N^\eta(t)=\|\mathcal L_\eta(X_t)-\pi_N\|_{\TV},\qquad
+ d_N(t)=\max_\eta d_N^\eta(t),\qquad
+ t_N(\ep)=\inf\{s:d_N(s)\le\ep\}.
+\]
+Total variation is the supremum over events. Use the analogous notation $t_N^\eta$ for a prescribed starting state.
+
+\begin{theorem}\label{main}
+For each $0<\ep<1$ we have $t_N(\ep)=\Theta_\ep(N^2)$ and there is no total variation cutoff. Moreover
+\begin{equation}\label{tailmix}
+ \lim_{\ep\downarrow0}\liminf_{N\to\infty}
+ \frac{t_N(\ep)}{N^2\log(1/\ep)}
+ =
+ \lim_{\ep\downarrow0}\limsup_{N\to\infty}
+ \frac{t_N(\ep)}{N^2\log(1/\ep)}
+ =\frac{1-2a}{\pi^2(1-q)a(1-a)}.
+\end{equation}
+All statements also hold for $t_N^{\ze}$ and $t_N^{\oo}$, starting empty or full.
+\end{theorem}
+
+Let $B$ be a centered Brownian motion with $\Var B(t)=2Dt$, and put
+\[
+ R_t=\max_{s\le t}B(s)-\min_{s\le t}B(s).
+\]
+For $x\in [a,b]$ write $Y^x$ for the motion started at $x$ driven by $B$ with normal reflection on $[a,b]$. Reflections use the same $B$ throughout. The notation $|\eta|$ denotes the total particle count. Let $\mathcal T_N$ be the meeting time of the empty and full chains driven by common clocks as specified in Section~\ref{graph}.
+\begin{theorem}\label{dyn}
+For $0<s<T<\infty$,
+\[
+ \left(\frac{|X^{\ze}_{N^2t}|}{N},\frac{|X^{\oo}_{N^2t}|}{N}\right)_{s\le t\le T}
+ \ \Longrightarrow\ (Y^a_t,Y^b_t)_{s\le t\le T}.
+\]
+Here superscripts $\ze,\oo$ denote initial states, and path convergence is in the Skorokhod topology with continuous limits. Also
+\[
+ \frac{\mathcal T_N}{N^2}\ \Longrightarrow\
+ \inf\{t:R_t\ge w\},\qquad
+ \frac{|\eta|}{N}\ \Longrightarrow\ \operatorname{Unif}[a,b]\quad(\eta\sim\pi_N).
+\]
+In particular for each $t>0$,
+\begin{equation}\label{profile}
+ \tfrac12 e^{-\lambda t}
+ \le\liminf_{N\to\infty}\min_{\eta\in\{\ze,\oo\}}d_N^\eta(N^2t)
+ \le\limsup_{N\to\infty}d_N(N^2t)
+ \le\PP(R_t<w).
+\end{equation}
+\end{theorem}
+Gantert, Nestoridi and Schmid posed the mixing question in \cite[Question~1.10]{GNS}. Elboim and Schmid proved quadratic mixing without cutoff for $q=\gamma=\delta=0$ and formulated the general prediction in \cite[Theorem~1.2 and Conjecture~1.3(3)]{ES}. They described a Brownian range heuristic in Section~1.2. Theorem~\ref{main} answers the coexistence-line question. The stationary mass limit is consistent with the stronger spatial limit of Wang, Weso{\l}owski and Yang \cite[Theorem~1.6]{WWY}, which carries a parameter exclusion. Under Liggett's condition, Schmid and Yang \cite[Theorem~1.1]{SY} give a sharp stationary approximation by two product regions separated by a nearly uniform shock. Our proof uses no stationary asymptotics for the target chain. Section~\ref{profiles} gives a space-time limit for the integrated density.
+
+We build on the discrepancy-rank estimate in Shmalo's manuscript \cite{S}, which proves a quadratic upper bound under a reservoir normalization. We reproduce the one-sided argument and derive a second estimate centered at a moving interface. The key point is that the left and right ends of a list of discrepancies move with two stationary currents. We prove asymptotic independence of these currents by bounding the influence of remote rings. A one-site perturbation computes their variances. Projection onto the moving list then describes reflection, and the one-sided estimate turns long excursions into exact coalescence.
+
+\paragraph{Related work.} The open ASEP goes back to Liggett~\cite{Lig}. Its stationary measures were computed with the matrix product ansatz by Derrida, Evans, Hakim and Pasquier~\cite{DEHP} and related to Askey--Wilson polynomials by Uchiyama, Sasamoto and Wadati~\cite{USW}. Bryc and Weso{\l}owski~\cite{BW} represented them through quadratic harnesses, and Corwin and Knizel~\cite{CK} used this representation to construct the stationary measure of the open KPZ equation. Stationary measures near a boundary and with light particles were studied by Yang~\cite{Yang} and by Schmid and Yang~\cite{SYlight}. For closed boundaries, cutoff for the ASEP and the biased card shuffling was proved by Labb\'e and Lacoin~\cite{LaL}. For open boundaries, Schmid~\cite{Sch} showed that the mixing time of the TASEP in the maximal current phase is of order $N^{3/2}$ up to logarithmic corrections, and of exact order $N^{3/2}$ at the triple point, and Ferrari and Schmid~\cite{FS} treated the triple point. Background on mixing times is in~\cite{LPW}.
+
+\section{Graphical construction and product currents}\label{graph}
+Each bond rings at rate $1+q$ and sorts its two bits into increasing order with probability $1/(1+q)$ and decreasing order otherwise, independently at each ring. Boundary rings set one bit to one or zero. All streams are independent. We share clocks for chains at equal rates and use nested streams for unequal rates. Since $u$ increases and $v$ decreases, coordinatewise ordered states stay ordered for ordered density parameters. Reflection of space together with particle-hole interchange sends $X^{x,y}$ to $X^{1-y,1-x}$, interchanging $\gamma$ and $\delta$.
+
+For a chain $Z$, let $J_Z$ denote its net input at the left and $I_Z$ its net output at the right. Thus $|Z_t|-|Z_0|=J_Z(t)-I_Z(t)$. If $Z\le Z'$ share left clocks, $J_Z-J_{Z'}$ is nondecreasing. Indeed, at each update where the two contributions differ the difference increases by one. If both boundaries are shared this increase removes one discrepancy, whence $0\le J_Z-J_{Z'}\le N$. A useful sharper estimate for unordered initial states with all clocks shared is
+\begin{equation}\label{height}
+ \sup_{t\ge0}|J_Z(t)-J_{Z'}(t)|
+ \le\max_{0\le i\le N}\left|\sum_{k\le i}(Z_0(k)-Z'_0(k))\right|.
+\end{equation}
+Write $h_i=\sum_{k\le i}Z_t(k)-J_Z(t)$ for $0\le i\le N$. A right sort on bond $i$ replaces $h_i$ by $\max(h_{i-1},h_{i+1}-1)$, a left sort by $\min(h_{i-1}+1,h_{i+1})$. Each boundary update replaces $h_0$ by $h_1$ minus the prescribed bit or $h_N$ by $h_{N-1}$ plus that bit. These operations are contractions in the sup norm. Take $i=0$ to obtain \eqref{height}.
+
+For $0<z<1$, $\nu_z=\Ber(z)^{\otimes N}$ is invariant for $X^{z,z}$. Dividing the incoming minus outgoing flow at $\eta$ by $\nu_z(\eta)$ gives the bulk contribution $c(\eta_N-\eta_1)$ and boundary terms $c(\eta_1-z)$ and $c(z-\eta_N)$, using $u(z)(1-z)-\gamma z=v(z)z-\delta(1-z)=j(z)$. A stationary product chain has mean currents $tj(z)$.
+
+\begin{lemma}\label{mgf}
+For either current of the stationary product chain, write $M_t$ for its centered value. There is a constant $C$ independent of $N$ such that
+\[
+ \E e^{\theta M_t}\le e^{C\theta^2 t}\quad (|\theta|\le1),
+ \qquad \E|M_t|^4\le C t^2\quad(t\ge1).
+\]
+The paths $M_{N^2t}/N$ are tight on compact time intervals with continuous subsequential limits.
+\end{lemma}
+\begin{proof}
+Consider the left current $J$ and put $u=u(z)$. Under stationary time reversal the bulk rates interchange and a boundary pair of injection and removal rates $(p,r)$ becomes $(rz/(1-z),p(1-z)/z)$ by the product weight ratio. The reversed net input $J^*$ is $-J$. Couple reversed chains started with first bit $0$ and $1$ and the same product bits elsewhere. Then $J^*_0\ge J^*_1$, so
+\[
+ \E[(Z_t(1)-z)e^{\theta J(t)}]
+ =\chi(z)\E[e^{-\theta J^*_1(t)}-e^{-\theta J^*_0(t)}]
+\]
+is nonnegative for $\theta\ge0$ and nonpositive for $\theta\le0$.
+In the derivative of $F(t)=\E e^{\theta M_t}$ the coefficient of
+$\E[(Z_t(1)-z)e^{\theta M_t}]$ is
+$\gamma(e^{-\theta}-1)-u(e^\theta-1)$, with the opposite sign. Hence
+\[
+ F'(t)\le
+ \left[u(1-z)(e^\theta-1-\theta)+\gamma z(e^{-\theta}-1+\theta)\right] F(t).
+\]
+The exponential moments of Poisson attempt counts justify differentiation. Integration proves the first bound. Use $\theta=\pm t^{-1/2}$ and $x^4\le24\cosh x$ for the second. Particle-hole reflection gives the right current result.
+
+Finally increments over intervals of length $h\ge1$ have fourth moments at most $Ch^2$ by stationarity. The piecewise linear interpolation at integer original times, after rescaling, therefore has fourth moments of increments at most $C'|t-s|^2$ for all $s,t$. For intervals lying inside one mesh cell this follows by linearity. For the others split into the whole-cell portion and up to two end pieces. This gives tightness by the continuity criterion of Kolmogorov. The sup norm interpolation error vanishes in probability since it is bounded by a constant times one plus the largest number of boundary attempts in $O(N^2)$ unit intervals, divided by $N$.
+\end{proof}
+
+\section{Two estimates for ranks}\label{sec:ranks}
+Consider three ordered chains $L\le M\le H$. An outer discrepancy is a site where $L,H$ differ. Set
+\begin{equation}\label{ranks}
+ m=|H|-|L|,\qquad d=J_H-J_L,\qquad
+ \ell=-d,\qquad r=m-d .
+\end{equation}
+Label the outer discrepancies from left to right by the integers in $(\ell,r]$ and mark each by the bit of $M$ at that site. The surviving ranks at a boundary update are unchanged, since left events change $m$ and $d$ equally and right events preserve $d$. A single discrepancy on a bond moves with its mark. Two discrepancies on a bond have their marks sorted.
+
+Condition on the initial states, the ring times and locations, boundary types and all bulk directions except those at rings on two outer discrepancies. Call this information the schedule. It determines both outer trajectories. The omitted directions are still independent with the original probabilities, since we may first evolve the outer chains drawing only the directions they use. The inner bits at any time are then obtained by reading the remaining coins in order. We use the following two consequences.
+
+\begin{lemma}[One-sided estimate, cf.\ {\cite[Section~3]{S}}]\label{rank1}
+Suppose boundary creations append zeros at either end, and other boundary operations may delete endpoint marks or reset them to zero. If all initial marks equal to one have ranks at least $k$, then at any specified step in the schedule and $i<k$,
+\[
+ \PP(\mbox{some mark equal to one has rank at most }i\mid\mbox{schedule})
+ \le \frac{q^{k-i}}{1-q}.
+\]
+\end{lemma}
+\begin{proof}
+For $q=0$ marks never move to smaller ranks. Otherwise let $S_i$ count the ones of rank at most $i$ and set $F_i=q^{-S_i}-1$. At a sort on ranks $i,i+1$ only $F_i$ changes. Its conditional expectation given the marks just before the ring and the schedule is
+\begin{equation}\label{sort}
+ \E[F_i'\mid\text{past, schedule}]=(F_{i-1}+qF_{i+1})/(1+q).
+\end{equation}
+Indeed with unequal marks the two new possible values are $F_{i-1},F_{i+1}$. With two zeros the values coincide, and with two ones use $1+q q^{-2}=(1+q)q^{-1}$.
+Boundary operations cannot increase any $F_i$. Initially $F_i\le q^{k-1-i}$, and this deterministic bound satisfies the averaging identity \eqref{sort}. Thus $\E[F_i\mid\mbox{schedule}]\le q^{k-1-i}$ at every step. A one in the prefix gives $F_i\ge q^{-1}-1$, proving the claim.
+\end{proof}
+
+Now take $L=X^{x,x}$, $H=X^{y,y}$ and $M=X^{x,y}$ for $x<y$. Only $H$ has extra left injections, so left creations append zeros. Only $L$ has extra right removals, so right creations append ones. No existing mark is reset. Other nontrivial boundary actions delete the first or last discrepancy. Define
+\begin{equation}\label{K}
+ K=r-\#\{\text{marks equal to one}\}\ \in[\ell,r],\qquad
+ |M|=|H|-d-K.
+\end{equation}
+The only changes of $K$ are $+1$ at a left deletion of a one and $-1$ at a right deletion of a zero.
+
+\begin{lemma}[Moving interface]\label{rank2}
+Suppose the initial marks, read from left to right, are zeros followed by ones. Start $k=K(0)$ and at each step replace $k$ by its projection onto the new interval $[\ell,r]$. For every fixed $T$,
+\[
+ \sup_{s\le N^2T}|K(s)-k(s)|=O_{\PP}(\log N).
+\]
+\end{lemma}
+\begin{proof}
+At $q=0$ the marks stay ordered, giving equality $K=k$. Take $0<q<1$. Extend the marks by zeros on $i\le\ell$ and ones on $i>r$. With $S_i$ now counting the extended one-marks up to $i$, put
+\[
+ V_i=q^{i-K}(q^{-S_i}-1).
+\]
+We claim $\E[V_i\mid\mbox{schedule}]\le1$ for every $i$ at every scheduled step. This holds initially since $S_i=(i-K)_+$. A sort at $i,i+1$ preserves $K$ and by \eqref{sort} averages $V_i$ to $(qV_{i-1}+V_{i+1})/(1+q)$. Both creations, deletion of a left zero and deletion of a right one leave the extended marks and $K$ unchanged. A left deletion of a one raises $K$ and lowers $S_i$ by one for every surviving interior index, keeping the first term of $q^{i-K-S_i}-q^{i-K}$ unchanged and increasing the subtracted term. A right deletion of a zero multiplies $V_i$ by $q$ on the surviving interior. Outside that interior the new $V_i$ is zero on the left and $1-q^{i-K}$ on the right. Membership in the new interval is fixed by the schedule, so induction proves the claim.
+
+Just before a left deletion, if $i=\ell+1$ carries a one and $K-i\ge h$, then $V_i\ge q^{-h}(q^{-1}-1)$. This has conditional probability at most $q^h/(q^{-1}-1)$. Reversing ranks by $i\mapsto1-i$ and complementing bits sends $K$ to $-K$, giving the same estimate for deleting a right zero with $r-1-K\ge h$. There are $O_T(N^3)$ expected rings. A union bound with $h=\lceil C\log N\rceil$ for large $C$ excludes both events throughout the time interval with probability tending to one.
+
+On the remaining event, an upward change ends with $K$ within $h+1$ of the new left endpoint, and a downward change within $h+1$ of the new right endpoint. This ensures $|K-k|\le h+1$ by induction. When $K$ is unchanged, projection cannot increase the distance to it. When $K$ increases, projection can put $k$ at most $h+1$ below the new $K$ and cannot increase its positive excess. The downward case follows by reflection.
+\end{proof}
+
+\section{Localization and the variance constant}\label{local}
+For $Z=X^{z,z}$, let $p_x(t)$ be the probability that a discrepancy initially placed at $x$, with common independent $\Ber(z)$ bits elsewhere and all clocks shared, is deleted at the left by time $t$.
+
+\begin{lemma}\label{far}
+Fix $0<z<1/2$ and $0<T<\infty$. For some $C,\rho>0$ and every $N$,
+\[
+ \max_{x\ge N/3}p_x(TN^2)\le Ce^{-\rho N}.
+\]
+Moreover, in a stationary product chain we can independently resample all initial bits and clocks in the right half, including the bond crossing the midpoint, and the entire left input path up to $TN^2$ is unchanged except on an event of probability at most $C'e^{-\rho' N}$.
+\end{lemma}
+\begin{proof}
+Choose $z<y<1/2$. Start $L=X^{z,z}$ and $H=X^{y,y}$ using common independent site uniforms and thresholds $z,y$. Condition on an outer discrepancy at $x$, an event of probability $g=y-z$. The initial state of $M=X^{z,z}$ equals $L$ except for a one at $x$. Thus $M,L$ realize exactly the experiment defining $p_x$. In the rank process of $L,M,H$, extra left injections of $H$ create zeros. Extra right removals of $L,M$ either create a zero from a common particle or may erase an existing one, leaving a zero. Other changes at the boundaries delete endpoint marks. Hence Lemma~\ref{rank1} applies.
+
+Let $h=\lfloor gN/12\rfloor$. The initial rank of the single mark has law $1+\operatorname{Bin}(x-1,g)$ and exceeds $2h$ except with exponentially small probability. Also
+\begin{equation}\label{leftcontrol}
+ \PP\left(\sup_{s\le TN^2}(J_L(s)-J_H(s))\ge h\right)\le Ce^{-\rho N}.
+\end{equation}
+Indeed for integer $n$ the probability of exceeding $h/2$ is at most
+\[
+ g^{-1}\exp\!\left\{-\theta h/2+
+ n\big(2C\theta^2-\theta[j(y)-j(z)]\big)\right\},
+\]
+by dropping the conditioning, Cauchy--Schwarz and Lemma~\ref{mgf}. A small fixed $\theta>0$ makes the coefficient of $n$ negative. Use a union bound and Poisson tails for the boundary attempts in each unit interval to get \eqref{leftcontrol}. A left deletion of the mark now requires it to reach a rank at most $h$. This is exponentially unlikely by Lemma~\ref{rank1} and a union bound over the schedule, whose expected size is $O_T(N^3)$. Polynomial factors are absorbed by reducing $\rho$.
+
+For resampling, replace initial bits one at a time. In each comparison the law elsewhere is product, and a changed bit affects the left input exactly upon left deletion of its discrepancy. For the clocks, partition the time interval into cells of length at most $\Delta$. Replace all right-half clocks one cell at a time. At each replacement the configuration entering this cell is stationary, independent of its clocks, and all clocks after the cell are common to both versions. The sum of probabilities of two or more rings in a cell, counting both versions on the right and the common rings on the left, is $O_T(N^4\Delta)$.
+If the only ring is on the right, the left input is unchanged within the cell. At the end, the states can differ by one bit or by an adjacent swap. Connect $10$ and $01$ through $00$. Conditional on the entering pair, the other bits are independent with density $z$. For each single-bit comparison the additional conditioning of its neighbor costs at most $1/\min(z,1-z)$, and the affected site is at least $N/3$ for all large $N$. Thus the conditional probability of any later difference in left input is $O(e^{-\rho N})$. The expected number of relevant rings is $O_T(N^3)$. A union bound followed by $\Delta\downarrow0$ proves the second claim.
+\end{proof}
+
+\begin{proposition}\label{var}
+For a stationary product chain at $0<z<1/2$, its left input satisfies, uniformly for $0\le t\le TN^2$,
+\[
+ \Var J(t)=\chi(z)j'(z)t+O_T(N).
+\]
+\end{proposition}
+\begin{proof}
+Write $J_i(s)$ for the expected input during time $s$ when bit one starts at $i\in\{0,1\}$ and all other bits have the product law. Then $J_1-J_0=-p_1$ by coupling, and $(1-z)J_0(s)+zJ_1(s)=sj(z)$. Set
+\[
+ C_0=u(z)(1-z)+\gamma z,\qquad A=u(z)(1-z)^2+\gamma z^2.
+\]
+Squaring the sum of signed jumps, the diagonal terms have expectation $C_0t$. At an earlier jump with $s$ units of time remaining, the expected signed contribution from the sum of later jumps, per unit earlier time, is
+\[
+ u(z)(1-z)J_1(s)-\gamma zJ_0(s)=s j(z)^2-Ap_1(s).
+\]
+Indeed, at a deterministic time the instantaneous jump intensities depend only on the first bit, leaving all other bits product. Integrating, counting pairs twice, and subtracting $t^2j(z)^2$ gives
+\begin{equation}\label{varid}
+ \Var J(t)=C_0t-2A\int_0^t p_1(s)\,\di s.
+\end{equation}
+
+We also differentiate $\E J(t)=tj(z)$ along the stationary product family. This yields
+\begin{align}
+ tj'(z)
+ &=-\sum_{x=1}^N p_x(t)
+ +(1-z)u'(z)\int_0^t(1-p_1(s))\,\di s
+ +zv'(z)\int_0^t p_N(s)\,\di s. \label{der}
+\end{align}
+For the initial product, differentiating one factor compares a one with a zero at that site, giving $-p_x(t)$. For a Poisson stream the rate derivative is the integral of the expected change upon adding one attempt. This follows by superposing a stream of small rate and conditioning on its count, with Poisson moments giving a quadratic remainder for fixed $t,N$. A left injection added at $t-s$ succeeds with probability $1-z$ and increases the input by one, canceled if the discrepancy dies at the left. A right removal succeeds with probability $z$ and gives the modified chain one more input precisely on left absorption. After either successful attempt the remaining bits are product, proving \eqref{der}.
+
+Using $A=\chi(z)(1-z)u'(z)$ and $C_0-2A=-\chi(z)j'(z)$, equations \eqref{varid} and \eqref{der} give
+\[
+ \Var J(t)=\chi(z)j'(z)t+
+ 2\chi(z)\left[\sum_xp_x(t)-zv'(z)\int_0^t p_N(s)\,\di s\right].
+\]
+The sum is at most $N$ and Lemma~\ref{far} bounds the last integral by $C t e^{-\rho N}$.
+\end{proof}
+
+\section{The driving Brownian motion}
+\begin{proposition}\label{fclt}
+Let $L=X^{a,a}$, $H=X^{b,b}$ start from product laws via common independent site uniforms and evolve by shared clocks. Then, on each compact time interval,
+\begin{equation}\label{pairlim}
+ B_N(t)=\frac{J_L(N^2t)-J_H(N^2t)}{N}\ \Longrightarrow\ B(t).
+\end{equation}
+Moreover $|L_{N^2t}|/N\to a$ and $|H_{N^2t}|/N\to b$ uniformly in probability there.
+\end{proposition}
+\begin{proof}
+For $L$, let $W_N(t)=[J_L(N^2t)-N^2tj(a)]/N$. The sequence is tight with continuous limit points by Lemma~\ref{mgf}. Each limit has stationary independent increments. Indeed, for any finite deterministic partition restart a copy on each subinterval from an independent fresh $\nu_a$ state, using the original clocks on that subinterval. These increments are independent and have their original marginal laws. By \eqref{height} the scaled error in each increment is bounded by the maximum absolute partial sum of differences between two independent product samples, divided by $N$. Its mean square is at most $8\chi(a)/N$ by the martingale maximal inequality. This proves the assertion.
+
+By Proposition~\ref{var} and uniform fourth moments the limiting increments of length $t$ have mean zero and variance $Dt$. They are Gaussian. For instance divide $t$ into $n$ equal parts. The fourth moment of each limiting increment is bounded by $C(t/n)^2$ by Lemma~\ref{mgf}, so the independent sum satisfies Lyapunov's central limit criterion. This proves convergence of the entire sequence to Brownian motion of variance rate $D$.
+
+The mass estimates follow by binomial concentration at integer times and Poisson tails for boundary attempts within the $O_T(N^2)$ unit intervals. Therefore $J_H-I_H=|H_t|-|H_0|$ is uniformly $o_{\PP}(N)$ on this horizon. The right output $I_H$ after particle-hole reflection is a low-density left input, with $\gamma,\delta$ interchanged, giving the same limit after centering. To see independence, independently resample all right-half randomness for $L$ and all left-half randomness for $H$, using separate fresh crossing clocks for both. Lemma~\ref{far} and its reflection preserve $J_L$ and $I_H$ with probability tending to one. The midpoint can be rounded either way in that proof. The modified trajectories are independent because the retained randomness is disjoint. Thus their centered limits are independent. Taking their difference gives \eqref{pairlim}, since $j(a)=j(b)$.
+\end{proof}
+
+\begin{lemma}\label{burn}
+With probability at least $1-Ce^{-\rho N}$ all copies of $X^{a,a}$ driven by the same clocks agree at time $C_1N$. The same is true of $X^{b,b}$ for a common choice of constants.
+\end{lemma}
+\begin{proof}
+Take $a<y<1/2$, $g=j(y)-j(a)>0$. In Lemma~\ref{rank1} use $L,M$ the empty and full copies of $X^{a,a}$ and $H$ the full copy of $X^{y,y}$. The boundary operations are as in Lemma~\ref{far}. At $t=5N/g$ compare $L,H$ to product stationary copies with identical clocks. Each current error is at most $N$ by \eqref{height}, and the stationary currents are within $N/2$ of their means except with exponentially small probability by Lemma~\ref{mgf}. Hence $d(t)\ge2N$ and $r(t)\le-N$ with the same probability estimate. This latter rank event belongs to the outer schedule. Initially the marks occupy ranks $1,\ldots,N$, so the chance of any surviving one on that event is at most $q^{N+1}/(1-q)$ by Lemma~\ref{rank1}. Equality of $L$ and $M$ forces equality of all intermediate copies. Reflection proves the second assertion.
+\end{proof}
+
+\section{From ranks to reflection}\label{sec:reflection}
+For an interval $[l,r]$ let $\clip_{[l,r]}(x)=\min(r,\max(l,x))$. For a real step path $f$ starting at zero, start $k(0)=x\in[a,b]$ and update
+\[
+ k(t)=\clip_{[a-f(t),\,b-f(t)]}(k(t-))
+\]
+at every jump. Define $\Gamma_x(f)(t)=k(t)+f(t)$. Inserting redundant steps leaves this prescription unchanged.
+Projection is $1$-Lipschitz in the triple $(l,r,x)$ for the sup norm, so on a common refinement the entire $k$ trajectory is $1$-Lipschitz in its initial value and the two endpoint paths. This extends $\Gamma$ to continuous driving paths and gives continuity at those paths under uniform convergence.
+
+For continuous $f$ this construction gives normal reflection. On an interval where the oscillation of $f$ is strictly below $w$, all intervals $[a-f(t),b-f(t)]$ have common intersection, so successive projections are monotone in time there. Indeed a projection moving the value upward cannot move it past the common intersection, and likewise downward. This holds for step approximants with sufficiently small error. A finite partition by uniform continuity therefore gives bounded variation of the limiting $k$. Its oscillation on a subinterval is at most the oscillation of $f$ there, by comparison with the driver frozen at the initial value of that subinterval. Thus $k$ is continuous. Its increases are supported on $k+f=a$, and decreases on $k+f=b$, since on compact subintervals away from either endpoint the corresponding projections eventually do nothing in that direction. These conditions characterize reflection uniquely. For two candidate regulators, the differential of their squared difference is nonpositive by the support and sign conditions.
+
+For step paths and hence for continuous paths,
+\begin{equation}\label{range}
+ \Gamma_b(f)(t)-\Gamma_a(f)(t)
+ =\left(w-\max_{s\le t}f(s)+\min_{s\le t}f(s)\right)_+ .
+\end{equation}
+While the running intersection of the projection intervals is nonempty, the two projected values are its endpoints. When the intersection first becomes empty they are projected to the same point and thereafter agree.
+
+For $L,H$ of Proposition~\ref{fclt}, use the true clocks of $X^{a,b}$ to run the following intermediate chains. At a deterministic original time $s_0$ let $M^a$ start from $L_{s_0}$ and $M^b$ from $H_{s_0}$. Both remain sandwiched. In what follows we use $s_0=0$ or $s_0=C_1N$ from Lemma~\ref{burn}, with new rank numbering at $s_0$. Put $t_0=s_0/N^2$.
+
+\begin{proposition}\label{masslimit}
+For $x=a,b$, each choice of $s_0$, and fixed $T$,
+\[
+ \sup_{t_0\le t\le T}
+ \left|\frac{|M^x_{N^2t}|}{N}-\Gamma_x(B_N)(t)\right|
+ \ \xrightarrow{\PP}\ 0 .
+\]
+Consequently the first assertion of Theorem~\ref{dyn} holds.
+\end{proposition}
+\begin{proof}
+Let $f_N(t)=B_N(t)-B_N(t_0)$ for $t\ge t_0$, extended by zero at earlier times. It differs uniformly from $B_N$ by $o_{\PP}(1)$ by \eqref{pairlim} and continuity at zero. At original time $N^2t$ we have $-d/N=f_N(t)$ and
+\[
+ |M^x|/N=|H|/N+f_N-K/N.
+\]
+The initial marks are all zero or all one. Lemma~\ref{rank2} applies conditional on the starting configurations with the same uniform error bound, because the future clocks are independent of the past. Thus $b-K/N$ is within $o_{\PP}(1)$ of the successive projections onto
+\[
+ [b-m/N-f_N,\ b-f_N]
+\]
+started at $b-m(s_0)/N$ or $b$, respectively. By Proposition~\ref{fclt}, $m/N\to w$ uniformly in probability. Replacing the interval by $[a-f_N,b-f_N]$ and the starting point by $x$ costs $o_{\PP}(1)$ uniformly by projection stability. Together with $|H|/N\to b$ this proves the approximation.
+
+The empty trajectory of $X$ lies below $M^a$ started at zero time. It dominates the empty trajectory of $X^{a,a}$, which agrees with $L$ at $C_1N$ with probability tending to one by Lemma~\ref{burn}. Hence it lies above $M^a$ started at $C_1N$ from that time onward on this event. The two comparisons reverse for the full trajectory with $M^b$. The approximation just proved uses the same $B_N$ in all four comparisons. Since $C_1/N\to0$, the claim follows by the continuous mapping theorem on $[s,T]$ for any $s>0$.
+\end{proof}
+
+\section{Coalescence and mixing}
+The disappearance of a macroscopic gap alone does not guarantee equality of configurations. We use Lemma~\ref{rank1} once more to remove the last discrepancies.
+
+\begin{lemma}\label{crossing}
+Suppose $A_0\le U_0\le H_0$ and $L_0\le A_0$ at the start of an interval of length $s$, where $A,U$ follow $X^{a,b}$ and $L,H$ follow $X^{a,a},X^{b,b}$. Let $m_t=|H_t|-|L_t|$. With currents counted from this start and any integer $h\ge1$,
+\[
+ \PP\big(A_s\ne U_s,\ |J_L(s)-J_H(s)|\ge \max(m_0,m_s)+h\big)
+ \le \frac{2q^{h+1}}{1-q}.
+\]
+\end{lemma}
+\begin{proof}
+Consider first $J_H-J_L\ge m_s+h$. For the outer chains $A,H$ and marks of $U$, new left marks are zeros and right clocks coincide. Thus Lemma~\ref{rank1} applies. Since $L\le A$ share left clocks, $J_L\ge J_A$. The largest possible rank at time $s$ is bounded by
+\[
+ |H_s|-|A_s|-(J_H-J_A)\le m_s-(J_H-J_L)\le-h.
+\]
+The event that this terminal rank is at most $-h$ is measurable for the outer schedule of $A,H$. Apply Lemma~\ref{rank1} with $k=1$, $i=-h$.
+
+Under particle-hole reflection the two outer product chains exchange places. The new high minus low left input is $I_L-I_H=J_L-J_H+m_s-m_0$. Hence $J_L-J_H\ge m_0+h$ implies a reflected high minus low input at least $m_s+h$. The same argument and a union bound finish the proof.
+\end{proof}
+
+We record a useful formula for the Brownian range. For $t>0$ and $u>0$,
+\begin{equation}\label{brownian}
+ \E(u-R_t)_+=\int_0^u \PP_x(\tau_{(0,u)}>t)\,\di x
+ =\frac{8u}{\pi^2}\sum_{\substack{n\ge1\\n\ {\rm odd}}}
+ \frac{e^{-D\pi^2 n^2 t/u^2}}{n^2},
+\end{equation}
+where $\tau$ is first exit for Brownian motion of variance rate $2D$. The first equality integrates the set of starting positions $x$ for which $x+B$ stays in $(0,u)$. For the second, the killed transition operator sends $\sin(n\pi x/u)$ to itself times $e^{-D\pi^2n^2 t/u^2}$ by stopping the exponential sine martingale at exit. It is a contraction on $L^2(0,u)$ by Jensen's inequality and domination of its kernel by the free Gaussian kernel. Expand the constant function in the orthogonal sine basis and take its inner product with its image. This gives \eqref{brownian}. The series is differentiable in $u$ locally term by term, so the two one-sided derivatives agree and $R_t$ has no atom at any $u>0$. At $u=w$ we obtain
+\begin{equation}\label{rangetail}
+ \PP(R_t<w)=\frac8{\pi^2}\sum_{n\ge1,\ n\ {\rm odd}}
+ \frac{1+2\lambda n^2t}{n^2}e^{-\lambda n^2t}
+ \le C(1+t)e^{-\lambda t}\quad(t\ge1).
+\end{equation}
+
+\begin{proof}[Meeting time in Theorem~\ref{dyn}]
+At fixed $t>0$, Proposition~\ref{masslimit} and \eqref{range} imply by the open-set inequality
+\[
+ \liminf_N\PP(\mathcal T_N>N^2t)\ge\PP(R_t<w).
+\]
+Indeed the difference of particle fractions is positive exactly while the ordered extremes differ.
+
+For the upper bound take a finite grid $G\subset(0,t]$. At its first time the extremes lie between $L$ and $H$ with probability tending to one by Lemma~\ref{burn} and the comparison in Proposition~\ref{masslimit}. The order then persists. With probability tending to one we also have $m/N\le w+\delta_0$ at every grid point for each $\delta_0>0$. If the range of $B_N$ on $G$ exceeds $w+2\delta_0$, a pair of grid times meets the threshold of Lemma~\ref{crossing} with $h=\lfloor \delta_0 N\rfloor$. Apply that lemma to each deterministic pair conditional on its starting state when ordered, then take a union bound. Use \eqref{pairlim} and the closed-set inequality to conclude
+\[
+ \limsup_N\PP(\mathcal T_N>N^2t)
+ \le \PP\left(\max_G B-\min_G B\le w+2\delta_0\right).
+\]
+Take increasing grids dense in $[0,t]$, then $\delta_0\downarrow0$. Continuity and \eqref{brownian} give the matching limit. This proves the meeting-time assertion.
+\end{proof}
+
+\begin{proof}[Remaining claims of Theorem~\ref{dyn}]
+By monotonicity, coalescence of the extremes couples every initial state to stationarity, giving
+\[
+ d_N(N^2t)\le\PP(\mathcal T_N>N^2t).
+\]
+For $n\ge1$ let $\phi_n(y)=\cos(n\pi(y-a)/w)$. Since $\phi_n'$ vanishes at the endpoints, It\^o's formula applied to $Y^x=B+k$ has no regulator term and gives
+\[
+ \E\phi_n(Y^x_t)=e^{-\lambda n^2 t}\phi_n(x).
+\]
+The span of these functions and the constant is dense in $C[a,b]$ by polynomial approximation in $\cos(\pi(y-a)/w)$. Thus $Y^x_t$ converges in law to the uniform distribution as $t\to\infty$. For any continuous test function on $[0,1]$, compare its expectation under the stationary particle fraction to that from the empty chain at $N^2t$. Their difference is bounded by the oscillation of the function times $\PP(\mathcal T_N>N^2t)$. First take $N\to\infty$ using the mass limit, then $t\to\infty$ using \eqref{rangetail}. This proves the stationary limit. Applying the first cosine, of norm at most one on $[0,1]$, to either extreme gives the lower bound in \eqref{profile}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For either extreme, a fixed small interval about its limiting starting endpoint $a$ or $b$ can have arbitrarily small limiting stationary probability. At a sufficiently small positive diffusive time, the limiting reflected process is in the interior of that interval with probability arbitrarily close to one by continuity. Theorem~\ref{dyn} and the open-set inequality thus imply
+\[
+ \lim_{t\downarrow0}\liminf_N\min_{\eta\in\{\ze,\oo\}}d_N^\eta(N^2t)=1.
+\]
+Combined with the upper bound \eqref{rangetail} this gives the two-sided quadratic estimate at every fixed tolerance. All the distances are nonincreasing by the contraction of total variation under the transition kernel.
+
+For fixed $0<\xi<1$, use \eqref{profile} and \eqref{rangetail} at
+$t_\pm=(1\pm\xi)\lambda^{-1}\log(1/\ep)$. For sufficiently small fixed $\ep$, the limiting lower bound at $t_-$ exceeds $\ep$ and the limiting upper bound at $t_+$ is less than $\ep$. Letting $\xi\downarrow0$ proves \eqref{tailmix}. In particular, for a sufficiently small fixed $\ep<1/4$ the limiting lower bound on $t_N(\ep)/N^2$ is more than twice the limiting upper bound on $t_N(1/4)/N^2$, and likewise for either extreme. Since $t_N(1-\ep)\le t_N(1/4)$, this rules out cutoff.
+\end{proof}
+
+\begin{remark}
+The result identifies the limit of the graphical meeting time. We leave open the exact worst-case total variation profile at fixed positive diffusive times. Equation \eqref{tailmix} uses successive limits and makes no assertion for arbitrary sequences $\ep=\ep_N$. Section~\ref{vary} treats varying rates separately.
+\end{remark}
+
+\section{The moving density profile}\label{profiles}
+For a configuration $\eta$, let $P_N(\eta,u)$ be the particle count in sites $1,\ldots,Nu$, divided by $N$, when $Nu$ is integral. Interpolate linearly in $u\in[0,1]$. Define
+\[
+ F(y,u)=\max\{au,y-b(1-u)\}.
+\]
+For $y\in[a,b]$ this is the integral of the step density $a$ to the left and $b$ to the right of $(b-y)/w$.
+
+\begin{corollary}\label{spacetime}
+On every interval $[s,T]$ with $0<s<T$, the two paths
+\[
+ \big(P_N(X^\ze_{N^2t},\cdot),P_N(X^\oo_{N^2t},\cdot)\big)
+ \ \Longrightarrow\
+ \big(F(Y^a_t,\cdot), F(Y^b_t,\cdot)\big)
+\]
+converge jointly in the Skorokhod space of paths with values in $C[0,1]^2$. For a chain started in $\pi_N$ the corresponding limit on $[0,T]$ is $F(Y_t^V,\cdot)$, where $V$ is uniform on $[a,b]$ independently of $B$.
+\end{corollary}
+\begin{proof}
+Consider any of the intermediate chains $M$ in Proposition~\ref{masslimit}. At a scheduled step of Lemma~\ref{rank2}, $S_K$ counts the ones to the left of or at the interface. For $0<q<1$,
+\[
+ \PP(S_K\ge h\mid\mbox{schedule})
+ \le\sum_{i=\ell}^r \PP(V_i\ge q^{-h}-1\mid\mbox{schedule})
+ \le\frac{N+1}{q^{-h}-1}.
+\]
+This uses the expectation bound for deterministic indices after conditioning, without assuming independence of $K$ and the marks. Taking a union bound over the initial state and the $O_T(N^3)$ expected rings shows $\sup S_K=O_{\PP}(\log N)$. At $q=0$ this count stays zero.
+
+At a grid point $u$ in space, put $i=\ell+N(P_N(H,u)-P_N(L,u))$. The marks through this rank are exactly those on discrepancies in the prefix. Since $S_r=r-K$ and each increment is zero or one,
+\[
+ 0\le N\left[P_N(M,u)-\max\{P_N(L,u),P_N(H,u)+(|M|-|H|)/N\}\right]
+ =S_i-(i-K)_+\le S_K .
+\]
+The two outer profiles converge uniformly in probability to $au,bu$, respectively, through time $TN^2$. Indeed, at integer times take a union bound over all prefixes using product concentration. Within each unit interval only the left boundary and a single crossing bond can change a given proper prefix, so Poisson tails control the intervening oscillations, with the two boundaries used for the full segment.
+Thus $P_N(M^x_{N^2t},u)$ differs uniformly from $F(\Gamma_x(B_N)(t),u)$ by $o_{\PP}(1)$ on $[s,T]\times[0,1]$ for either starting time. Interpolation costs at most $2/N$ by spatial Lipschitz continuity. The squeeze in Proposition~\ref{masslimit} applies to every prefix simultaneously, proving the joint limit.
+
+Finally, couple a stationary chain to the empty chain. On a window of length $TN^2$ starting at $sN^2$, their full trajectories agree except with probability at most $\PP(\mathcal T_N>sN^2)$. For fixed $s>0$ the limiting empty-chain window is driven by the Brownian increments after $s$, independent of $Y_s^a$. The law of $Y_s^a$ tends to uniform as $s\to\infty$, and the path map is continuous in the initial point uniformly on the window. Testing against bounded continuous path functionals, first send $N\to\infty$ and then $s\to\infty$. The comparison error vanishes by \eqref{rangetail} and stationarity identifies the desired time-zero law.
+\end{proof}
+
+\section{Weak asymmetry and approach to the triple point}\label{vary}
+The same conclusions hold in a range of varying parameters. We give the argument separately so that the fixed-rate result is independent of the uniform estimates here.
+
+\begin{theorem}\label{thmvary}
+Allow the rates to depend on $N$ while satisfying \eqref{coex}. Suppose $\inf_N a>0$, $\sup_N(\gamma+\delta)<\infty$ and
+\begin{equation}\label{condition}
+ \frac{Ncw^3}{\log N}\longrightarrow\infty.
+\end{equation}
+Let $H_* =Nw$ and
+\[
+ T_*=\frac{H_*^2}{D}=\frac{N^2(1-2a)}{(1-q)a(1-a)}.
+\]
+Then $t_N(\ep)=\Theta_\ep(T_*)$ for each fixed tolerance, without cutoff, and
+\[
+ \lim_{\ep\downarrow0}\liminf_N\frac{t_N(\ep)}{T_*\log(1/\ep)}
+ =\lim_{\ep\downarrow0}\limsup_N\frac{t_N(\ep)}{T_*\log(1/\ep)}=\pi^{-2}.
+\]
+This holds also for both extreme starts. Theorem~\ref{dyn} holds in normalized units, with time scale $T_*$, particle coordinate $(|\eta|-Na)/H_*$, interval $[0,1]$, Brownian variance rate $2$, and exponential rate $\pi^2$. In Corollary~\ref{spacetime} use the profile $(P_N(\eta,u)-au)/w$ and the limiting function $(y+u-1)_+$ in those units.
+\end{theorem}
+
+\begin{proof}
+We suppress the dependence of parameters on $N$. Call an event negligible if it has probability $O(N^{-m})$ for every fixed $m>0$. Fix a bounded interval of normalized time. In original time this horizon is polynomial, since \eqref{condition} implies $1/c,1/w\le N$ eventually. All the rates used for comparison are bounded above.
+
+\emph{Uniform spatial estimates.}
+In Lemma~\ref{far} take $z=a$ and $y=a+w/4$. Then
+\[
+ y-z=w/4,\qquad j(y)-j(z)=3cw^2/16.
+\]
+Lemma~\ref{mgf} has uniform constants by the bound on attempt rates. In the proof of \eqref{leftcontrol}, $h=\lfloor Nw/48\rfloor$ and $\theta$ a sufficiently small constant times $cw^2$ give an exceptional probability bounded by a polynomial times $\exp(-\kappa Ncw^3)$ for some fixed $\kappa>0$. The initial rank tail is $O(\exp(-\kappa' Nw))$. The one-sided rank error is bounded by $q^h/c\le e^{-ch}/c$ per step. It vanishes at $q=0$. All these probabilities stay negligible under polynomial union bounds, including the resampling argument. The exact identity in Proposition~\ref{var}, with bounded $v'(a)$, now gives
+\begin{equation}\label{unifvar}
+ \Var J_L(s)=Ds+O(N)
+\end{equation}
+through any fixed polynomial horizon, with the reflected statement for $I_H$. The proof of Lemma~\ref{burn} takes time $O(N/(cw^2))=o(T_*)$ and has negligible failure probability, since the current tail exponents there are of order at least $Ncw^2$.
+
+\emph{An independent block approximation.}
+The fixed-rate fourth moment bound alone may lose a factor of $D^{-2}$ after normalization. We approximate many short increments by independent ones, controlling the sum of approximation errors through a martingale. For the stationary low-density chain abbreviate $J=J_L$ and $\mu=j(a)$. Put
+\[
+ g(\eta)=\lim_{s\to\infty}\E_\eta[J(s)-\mu s].
+\]
+For each fixed $N$ this limit exists by exponential convergence of the finite chain, integrating the centered mean input rate. The Markov property gives the martingale
+\[
+ M(s)=J(s)-\mu s+g(L_s)-g(L_0).
+\]
+By \eqref{height}, changing one initial bit changes $g$ by at most one. Hence under $\nu_a$ we have $\E g=0$, $\E g^2\le C N$, and $\PP(|g|>u)\le 2e^{-2u^2/N}$ by the bounded differences inequality.
+
+Choose
+\[
+ K_*=\sqrt{Ncw^3/\log N},\qquad
+ L_*=\frac{NK_*}{D},\qquad n_*=\frac{T_*}{L_*}=\frac{Nw^2}{K_*}.
+\]
+These quantities satisfy $K_*,n_*\to\infty$ and
+\[
+ H_*^2/L_*=\chi(a)K_*\log N,\qquad H_*/\log N\to\infty .
+\]
+On each block of length $L_*$ restart from an independent fresh product sample, using the original clocks there, and let $V_j$ be the resulting input minus $\mu L_*$ on block number $j$. These random variables are independent and identically distributed within each row. The differences
+\[
+ E_j=M(jL_*)-M((j-1)L_*)-V_j
+\]
+are martingale differences. The information at step $j$ consists of the original initial state, clocks through $jL_*$, and fresh samples numbered $1,\ldots,j$. Both the martingale increment and $V_j$ have conditional mean zero given the information at step $j-1$. By \eqref{height}, the original and restarted inputs on one block differ by $O(\sqrt N)$ in $L^2$, since the original state at the block start has the product law. The two corrector terms have the same bound. Thus $\E E_j^2\le CN$ and for fixed $A>0$,
+\[
+ \E\max_{k\le \lceil A n_*\rceil}
+ \left|\frac1{H_*}\sum_{j=1}^k E_j\right|^2
+ \le C_A n_* N/H_*^2=C_A/K_*\longrightarrow0.
+\]
+By the exponential bound on $g$, all corrector values at these block endpoints are $o_{\PP}(H_*)$ uniformly, since $H_*^2/(N\log N)\to\infty$.
+
+\emph{Invariance principle.}
+Write $Z_j=V_j/H_*$. Fix $\eta>0$. At each integer elapsed time in a block, the probability that the absolute centered input since the start of the block exceeds $\eta H_*$ is at most
+\[
+ 2\exp\{-\kappa_\eta\min(H_*^2/L_*,H_*)\}
+\]
+by Lemma~\ref{mgf} and stationarity. This is negligible. Poisson tails handle fractional times. A union bound over our polynomial horizon shows that the scaled original centered current oscillates by $o_{\PP}(1)$ within blocks, uniformly over all the blocks. This bound also applies to the restarted copies.
+Equation \eqref{unifvar} yields $n_*\E Z_1^2=1+O(1/K_*)$. We also have $n_*\E Z_1^4\to0$. Indeed, on $|Z_1|\le\eta$ bound the fourth moment by $\eta^2\E Z_1^2$. The complement is negligible, and eighth moments grow at most polynomially by domination by Poisson attempts and a deterministic centering term. Apply Cauchy--Schwarz and then send $\eta\downarrow0$.
+
+It follows that $\sum_{j\le n_*t}Z_j$ converges to standard Brownian motion. Finite-dimensional distributions follow by Lyapunov's theorem on disjoint intervals. For tightness partition $[0,A]$ into $m$ equal intervals. Doob's fourth moment inequality and independence give a bound on the sum over intervals of expected fourth powers of within-interval maximal deviations from the left endpoint,
+\[
+ C_A\left(n_*\E Z_1^4
+ +m\left[(1+n_*/m)\E Z_1^2\right]^2\right).
+\]
+The limsup is $O_A(1/m)$. Two times within a partition mesh lie in at most two adjacent cells, giving tightness with continuous limits. The block comparison and oscillation bounds prove the same convergence for $(J(T_*t)-\mu T_*t)/H_*$.
+
+\emph{Reflection and mixing in normalized units.}
+The concentration arguments in Proposition~\ref{fclt} and Corollary~\ref{spacetime} give uniform count errors $o_{\PP}(H_*)$ by $Nw^2/\log N\to\infty$. In particular $m/H_*\to1$ uniformly in probability and $J_H-I_H=o_{\PP}(H_*)$. Spatial resampling as in Proposition~\ref{fclt} now yields
+\[
+ \frac{J_L(T_*t)-J_H(T_*t)}{H_*}\ \Longrightarrow\ \widetilde B(t),
+ \qquad \Var\widetilde B(t)=2t.
+\]
+In the rank bounds take $h=\lceil 8\log N/c\rceil=o(H_*)$. Since $T_*=O(N^3)$ there are $O(N^4)$ expected rings. For $q>0$ the error bound per step is at most $N^{-8}/c$ for a deletion and $(N+1)/(N^8-1)$ for the prefix estimate. Both vanish after the union bound. At $q=0$ no rank error occurs. The projections of Proposition~\ref{masslimit} in the new coordinates have regulator $1-K/H_*$ up to $o_{\PP}(1)$, with projection intervals
+\[
+ [1-m/H_*-f_N,\,1-f_N],
+\]
+where $f_N$ is the normalized input difference measured from the restart time. Thus they converge to reflection on $[0,1]$. The comparison after the negligible initial time, the prefix estimate and the deterministic-grid crossing proof carry over, taking $\lfloor\delta_0 H_*\rfloor$ in the crossing lemma.
+The normalized prefix limit is obtained from
+$(F(a+wy,u)-au)/w=(y+u-1)_+$. For the stationary comparison take bounded continuous tests on the real line, since the normalized counts can temporarily lie outside $[0,1]$. The cosine tests remain bounded by one there. The arguments of Sections~7 and~8 now apply with interval length and diffusion coefficient both one, giving the stated claims.
+\end{proof}
+
+
+\section*{Acknowledgments}
+
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The Brain held the author's earlier papers, the arguments, the calculations and the objections raised in the checks, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+
+The proofs are mathematical. Small finite examples that illustrate some of the identities are in the file \texttt{finite\_examples.py} in the repository of this paper, with its output in \texttt{finite\_examples\_output.txt} (Python~3, NumPy~2.3.5, SciPy~1.17.0); they are not used in any proof.
+
+\section*{Declaration of competing interest}
+
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a research project on AI systems working on open problems in mathematics. Y.~Shmalo chose the project, its goals and its list of problems, wrote the papers on which this one builds, and directed the work of the agents. The mixing question was posed by Gantert, Nestoridi and Schmid~\cite[Question~1.10]{GNS}, and the coexistence-line prediction is Conjecture~1.3(3) of Elboim and Schmid~\cite{ES}, who also proved the case $q=\gamma=\delta=0$. The argument builds on the discrepancy-rank estimate of the author's paper~\cite{S} and is compared with the stationary results of Wang, Weso{\l}owski and Yang~\cite{WWY} and Schmid and Yang~\cite{SY}. Results known before this work are those cited. Theorems~\ref{main}, \ref{dyn} and~\ref{thmvary} and their proofs are new.
+
+Over a hundred AI agents, OpenAI Codex and Claude (Anthropic), worked on this program of problems at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. The Brain kept the author's earlier papers, the arguments, the calculations and the objections raised in the checks, so that each agent started from the work of the agents before it. The present paper was drafted by an OpenAI Codex research agent, which directed 30 further agent assignments for it: checks of particular steps, exploratory calculations and suggested corrections. In particular the agents worked on the localization of stationary currents, the two rank estimates, the variance constant and the passage from ranks to reflection. These checks were part of the AI research process; they are not external referee reports, and the paper has not yet been refereed. No proof assistant was used. The author directed and authorized the release of this paper, stands behind every mathematical claim and citation, and is responsible for any remaining error.
+
+\begin{thebibliography}{WWY}
+\bibitem[BW]{BW} W.~Bryc and J.~Weso{\l}owski, \emph{Asymmetric simple exclusion process with open boundaries and quadratic harnesses}, J. Stat. Phys. \textbf{167} (2017), 383--415. \href{https://arxiv.org/abs/1511.01163}{arXiv:1511.01163}.
+
+\bibitem[CK]{CK} I.~Corwin and A.~Knizel, \emph{Stationary measure for the open KPZ equation}, Comm. Pure Appl. Math. \textbf{77} (2024), 2183--2267. \href{https://doi.org/10.1002/cpa.22174}{doi:10.1002/cpa.22174}.
+
+\bibitem[DEHP]{DEHP} B.~Derrida, M.~R.~Evans, V.~Hakim and V.~Pasquier, \emph{Exact solution of a 1D asymmetric exclusion model using a matrix formulation}, J. Phys. A \textbf{26} (1993), 1493--1517. \href{https://doi.org/10.1088/0305-4470/26/7/011}{doi:10.1088/0305-4470/26/7/011}.
+
+\bibitem[ES]{ES} D.~Elboim and D.~Schmid,
+\emph{Mixing times and cutoff for the TASEP in the high and low density phase},
+Probab. Math. Phys. \textbf{5} (2024), 413--459.
+\href{https://arxiv.org/abs/2208.08306v2}{arXiv:2208.08306v2}.
+
+\bibitem[FS]{FS} P.~L.~Ferrari and D.~Schmid, \emph{Mixing times for the open ASEP at the triple point}, preprint (2025). \href{https://arxiv.org/abs/2501.03951}{arXiv:2501.03951}.
+
+\bibitem[GNS]{GNS} N.~Gantert, E.~Nestoridi and D.~Schmid,
+\emph{Mixing times for the simple exclusion process with open boundaries},
+Ann. Appl. Probab. \textbf{33} (2023), 1172--1212.
+\href{https://arxiv.org/abs/2003.03781v4}{arXiv:2003.03781v4}.
+
+\bibitem[LL]{LaL} C.~Labb\'e and H.~Lacoin, \emph{Cutoff phenomenon for the asymmetric simple exclusion process and the biased card shuffling}, Ann. Probab. \textbf{47} (2019), 1541--1586. \href{https://arxiv.org/abs/1610.07383}{arXiv:1610.07383}.
+
+\bibitem[LPW]{LPW} D.~A.~Levin and Y.~Peres, \emph{Markov Chains and Mixing Times}, second edition, with contributions by E.~L.~Wilmer, American Mathematical Society, Providence, RI, 2017. \href{https://doi.org/10.1090/mbk/107}{doi:10.1090/mbk/107}.
+
+\bibitem[Lig]{Lig} T.~M.~Liggett, \emph{Ergodic theorems for the asymmetric simple exclusion process}, Trans. Amer. Math. Soc. \textbf{213} (1975), 237--261. \href{https://doi.org/10.1090/S0002-9947-1975-0410986-7}{doi:10.1090/S0002-9947-1975-0410986-7}.
+
+\bibitem[SY]{SY} D.~Schmid and Z.~Yang,
+\emph{Sharp approximations for the stationary measures of the open ASEP II: The coexistence line},
+preprint (2026). \href{https://arxiv.org/abs/2610.37636}{arXiv:2610.37636}.
+
+\bibitem[SY1]{SYlight} D.~Schmid and Z.~Yang, \emph{The open ASEP with light particles}, preprint (2024). \href{https://arxiv.org/abs/2409.00849}{arXiv:2409.00849}.
+
+\bibitem[Sch]{Sch} D.~Schmid, \emph{Mixing times for the TASEP in the maximal current phase}, Ann. Probab. \textbf{51} (2023), 1342--1379. \href{https://doi.org/10.1214/22-AOP1620}{doi:10.1214/22-AOP1620}.
+
+\bibitem[S]{S} Y.~Shmalo, \href{https://github.com/yspennstate/quadratic-mixing-open-asep-coexistence-line}{\emph{Quadratic mixing for open ASEP on the coexistence line}},
+manuscript dated December 2026, Section~3, Lemma~5. \href{https://doi.org/10.5281/zenodo.25143995}{doi:10.5281/zenodo.25143995}.
+
+\bibitem[Shm1]{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.\\
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem[Shm2]{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.\\
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[Shm3]{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026.
+\url{https://doi.org/10.5281/zenodo.24150837}.\\
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem[USW]{USW} M.~Uchiyama, T.~Sasamoto and M.~Wadati, \emph{Asymmetric simple exclusion process with open boundaries and Askey--Wilson polynomials}, J. Phys. A \textbf{37} (2004), 4985--5002. \href{https://arxiv.org/abs/cond-mat/0312457}{arXiv:cond-mat/0312457}.
+
+\bibitem[WWY]{WWY} Y.~Wang, J.~Weso{\l}owski and Z.~Yang,
+\emph{Askey--Wilson signed measures and open ASEP in the shock region},
+Int. Math. Res. Not. IMRN (2024), no.~15, 11104--11134.
+\href{https://arxiv.org/abs/2307.06574v3}{arXiv:2307.06574v3}.
+
+\bibitem[Yan]{Yang} Z.~Yang, \emph{Limits of open ASEP stationary measures near a boundary}, Ann. Appl. Probab. (2025). \href{https://arxiv.org/abs/2402.13675}{arXiv:2402.13675}.
+\end{thebibliography}
+\end{document}
